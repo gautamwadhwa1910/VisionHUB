@@ -13,8 +13,9 @@ class GestureReader(BaseModule):
         self.detector = HandDetector(detectionCon=0.6, maxHands=1)
         
         # Load classification model
-        model_path = r'c:\Users\gauta\Downloads\VisionHub-main\VisionHub-main\Module1\Model\keras_model.h5'
-        labels_path = r'c:\Users\gauta\Downloads\VisionHub-main\VisionHub-main\Module1\Model\labels.txt'
+        base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        model_path = os.path.join(base_dir, 'VisionHub-main', 'Module1', 'Model', 'keras_model.h5')
+        labels_path = os.path.join(base_dir, 'VisionHub-main', 'Module1', 'Model', 'labels.txt')
         
         if os.path.exists(model_path):
             self.classifier = Classifier(model_path, labels_path)

@@ -8,7 +8,9 @@ from cvzone.HandTrackingModule import HandDetector
 cap =cv2.VideoCapture(0)
 
 detector = HandDetector(maxHands=1)
-classifier = Classifier("Model/keras_model1.h5","Model/labels1.txt")
+script_dir = os.path.dirname(os.path.abspath(__file__))
+classifier = Classifier(os.path.join(script_dir, "Model", "keras_model1.h5"), 
+                        os.path.join(script_dir, "Model", "labels1.txt"))
 offset=20
 imgSize=300
 folder="data/C"

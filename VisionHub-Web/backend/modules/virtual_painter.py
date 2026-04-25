@@ -15,7 +15,8 @@ class VirtualPainter(BaseModule):
         self.imgCanvas = None
         
         # Load headers
-        self.header_folder = r'c:\Users\gauta\Downloads\VisionHub-main\VisionHub-main\Module3\Header'
+        base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        self.header_folder = os.path.join(base_dir, 'VisionHub-main', 'Module3', 'Header')
         self.overlayList = []
         if os.path.exists(self.header_folder):
             files = os.listdir(self.header_folder)
